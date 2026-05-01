@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1A2B5E;
+  --navy-deep:#0D1A3A;
+  --navy-mid:#243575;
+  --navy-light:#2E4090;
+  --white:#FFFFFF;
+  --off-white:#F6F8FB;
+  --rose:#C8214A;
+  --rose-light:#FAE8ED;
+  --rose-mid:#E03060;
+  --gray-100:#EEF1F6;
+  --gray-200:#D8DDE8;
+  --gray-400:#8896B0;
+  --gray-600:#4A5568;
+  --usb-silver:#D0D4DC;
+  --usb-gold:#C8960A;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--navy-deep);overflow-x:hidden}
+
+/* ═══════════════════════════════
+   LOGO SVG (inline, reutilizable)
+   ═══════════════════════════════ */
+.cilidi-logo-svg{display:block}
+
+/* ══ NAV ══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--gray-200);
+  padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:66px;transition:box-shadow .3s;
+}
+#nav.shadow{box-shadow:0 2px 20px rgba(13,26,58,0.10)}
+.nav-brand{display:flex;align-items:center;gap:0.9rem}
+.nav-logo-wrap{height:38px;display:flex;align-items:center}
+.nav-title-wrap{}
+.nav-title{font-size:0.78rem;font-weight:600;color:var(--navy);letter-spacing:0.09em;text-transform:uppercase;line-height:1.2}
+.nav-sub{font-size:0.62rem;color:var(--gray-400);letter-spacing:0.06em;line-height:1.2}
+.nav-links{display:flex;gap:0}
+.nav-links a{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--gray-600);padding:0.38rem 0.7rem;border-radius:5px;
+  text-decoration:none;cursor:pointer;transition:color .2s,background .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--navy);background:var(--gray-100)}
+
+/* ══ SECTIONS BASE ══ */
+section{padding:6rem 0;position:relative}
+.container{max-width:1060px;margin:0 auto;padding:0 2.5rem}
+.section-tag{font-size:0.67rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,2.9rem);font-weight:400;line-height:1.15;color:var(--navy);margin-bottom:1.4rem}
+.divider{width:44px;height:3px;background:var(--rose);margin-bottom:2rem;border-radius:2px}
+
+/* ══ HERO ══ */
+#presentacion{
+  background:var(--navy-deep);
+  color:var(--white);padding:0;min-height:100vh;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+/* subtle circuit-board texture */
+.hero-texture{
+  position:absolute;inset:0;opacity:0.04;
+  background-image:
+    linear-gradient(var(--white) 1px,transparent 1px),
+    linear-gradient(90deg,var(--white) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.hero-accent-line{position:absolute;top:0;right:22%;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--rose) 30%,var(--rose) 70%,transparent);opacity:0.25}
+.hero-top{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:9rem 2.5rem 4rem;position:relative;z-index:2;
+}
+.hero-inner{max-width:1060px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:5rem;align-items:center}
+.hero-logo-hero{margin-bottom:2.5rem;animation:fadeUp .9s ease .2s both}
+.hero-edition{font-size:0.7rem;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:1.1rem;animation:fadeUp .9s ease .35s both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:400;line-height:1.08;margin-bottom:0.6rem;animation:fadeUp .9s ease .5s both}
+.hero-title em{font-style:italic;color:#E8A0B0}
+.hero-acronym{font-size:0.88rem;font-weight:300;letter-spacing:0.32em;color:rgba(255,255,255,0.38);margin-bottom:1.8rem;animation:fadeUp .9s ease .6s both}
+.hero-lema{font-size:1rem;font-style:italic;color:rgba(255,255,255,0.62);line-height:1.65;padding-left:1.1rem;border-left:2px solid rgba(200,33,74,0.6);margin-bottom:2.5rem;animation:fadeUp .9s ease .7s both}
+.hero-pills{display:flex;gap:0.65rem;flex-wrap:wrap;animation:fadeUp .9s ease .85s both}
+.pill{padding:0.42rem 1rem;border-radius:100px;font-size:0.7rem;font-weight:500;letter-spacing:0.05em}
+.pill-outline{border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.7)}
+.pill-rose{background:var(--rose);color:var(--white)}
+/* Info card */
+.hero-card{
+  background:rgba(255,255,255,0.06);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.11);border-radius:18px;padding:2rem;
+  animation:fadeUp .9s ease .6s both;
+}
+.hc-title{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:1.5rem}
+.hc-date{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+.hc-date:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.hc-num{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:400;color:#E8A0B0;line-height:1;min-width:2.4rem}
+.hc-info h4{font-size:0.88rem;font-weight:500;margin-bottom:0.2rem}
+.hc-info p{font-size:0.75rem;color:rgba(255,255,255,0.45);line-height:1.5}
+.hero-bar{
+  background:rgba(255,255,255,0.04);border-top:1px solid rgba(255,255,255,0.07);
+  padding:1.4rem 2.5rem;display:flex;gap:0;justify-content:center;
+  flex-wrap:wrap;position:relative;z-index:2;
+}
+.hb-item{text-align:center;padding:0 2.5rem}
+.hb-item+.hb-item{border-left:1px solid rgba(255,255,255,0.08)}
+.hb-label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem}
+.hb-val{font-family:'Playfair Display',serif;font-size:0.92rem;font-weight:400;color:rgba(255,255,255,0.78)}
+
+/* ══ PRESENTACIÓN texto ══ */
+#pres-text{background:var(--off-white)}
+.pres-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.pres-body{font-size:0.96rem;font-weight:300;line-height:1.85;color:var(--gray-600)}
+.pres-body p{margin-bottom:1.2rem}
+.pres-body strong{font-weight:600;color:var(--navy)}
+.topic-group{margin-bottom:2rem}
+.topic-group h4{font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);margin-bottom:0.8rem;padding-bottom:0.5rem;border-bottom:1px solid var(--gray-200)}
+.topic-list{list-style:none}
+.topic-list li{font-size:0.83rem;font-weight:300;color:var(--gray-600);padding:0.32rem 0 0.32rem 1rem;position:relative;line-height:1.4}
+.topic-list li::before{content:'';position:absolute;left:0;top:0.62rem;width:5px;height:5px;border-radius:50%;background:var(--rose)}
+.org-logos{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:2rem}
+.org-badge{padding:0.45rem 1.1rem;border:1px solid var(--gray-200);border-radius:6px;font-size:0.7rem;font-weight:500;color:var(--navy);background:var(--white);letter-spacing:0.03em}
+
+/* ══ PROGRAMA ══ */
+#programa{background:var(--white)}
+.tl-day{margin-bottom:3rem}
+.tl-day-header{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.4rem;padding-bottom:0.9rem;border-bottom:2px solid var(--navy)}
+.tl-day-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--rose);font-weight:400;line-height:1}
+.tl-day-info h3{font-size:0.96rem;font-weight:600;color:var(--navy)}
+.tl-day-info p{font-size:0.75rem;color:var(--gray-400)}
+.tl-items{display:grid;gap:0.6rem}
+.tl-item{display:grid;grid-template-columns:88px 1fr;gap:1.4rem;align-items:start;padding:0.9rem 1.1rem;background:var(--gray-100);border-radius:8px;border-left:3px solid transparent;transition:border-color .2s,background .2s}
+.tl-item:hover{background:var(--off-white);border-left-color:var(--navy)}
+.tl-item.keynote{background:var(--navy);color:var(--white)}
+.tl-item.keynote .tl-time{color:rgba(255,255,255,0.5)}
+.tl-item.keynote .tl-ttl{color:var(--white)}
+.tl-item.keynote .tl-spk{color:rgba(255,255,255,0.55)}
+.tl-item.break .tl-ttl{color:var(--gray-400)}
+.tl-time{font-size:0.7rem;font-weight:600;color:var(--navy);letter-spacing:0.04em;padding-top:0.1rem;line-height:1.4}
+.tl-ttl{font-size:0.88rem;font-weight:500;margin-bottom:0.18rem;line-height:1.4}
+.tl-spk{font-size:0.76rem;color:var(--gray-400);font-style:italic}
+.tl-badge{display:inline-block;padding:0.18rem 0.55rem;border-radius:4px;font-size:0.58rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:0.35rem}
+.badge-k{background:#E8A0B0;color:var(--navy-deep)}
+.badge-p{background:var(--navy-mid);color:var(--white)}
+.badge-po{background:var(--rose-light);color:var(--rose)}
+.prog-note{margin-top:2rem;padding:1.4rem 1.6rem;background:var(--rose-light);border-radius:8px;font-size:0.83rem;color:var(--rose);border-left:3px solid var(--rose)}
+
+/* ══ PONENTES ══ */
+#ponentes{background:var(--off-white)}
+.ponentes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem;margin-top:2.5rem}
+.ponente-card{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:1.8rem 1.4rem;text-align:center;transition:box-shadow .25s,transform .25s}
+.ponente-card:hover{box-shadow:0 8px 28px rgba(26,43,94,0.10);transform:translateY(-3px)}
+.ponente-avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 1.1rem;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white)}
+.ponente-name{font-weight:600;font-size:0.92rem;color:var(--navy);margin-bottom:0.22rem}
+.ponente-inst{font-size:0.76rem;color:var(--gray-400);margin-bottom:0.6rem}
+.ponente-role{display:inline-block;padding:0.18rem 0.65rem;border-radius:4px;font-size:0.62rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;background:var(--navy);color:var(--white)}
+.ponentes-note{margin-top:2rem;padding:1.8rem;background:var(--white);border:1px solid var(--gray-200);border-radius:10px;text-align:center;font-size:0.88rem;color:var(--gray-400);font-style:italic}
+
+/* ══ INSCRIPCIÓN ══ */
+#inscripcion{background:var(--white)}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
+.ins-card{border:1px solid var(--gray-200);border-radius:14px;padding:1.9rem 1.6rem;position:relative;background:var(--white);transition:box-shadow .25s}
+.ins-card:hover{box-shadow:0 8px 28px rgba(26,43,94,0.09)}
+.ins-card.featured{border-color:var(--navy);border-width:2px}
+.ins-tag-feat{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--white);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.28rem 1rem;border-radius:0 0 8px 8px}
+.ins-type{font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);margin-bottom:0.7rem}
+.ins-price{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:400;color:var(--navy);line-height:1;margin-bottom:0.25rem}
+.ins-price span{font-size:1rem;font-weight:300;color:var(--gray-400)}
+.ins-deadline{font-size:0.73rem;color:var(--gray-400);margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--gray-200)}
+.ins-features{list-style:none;margin-bottom:1.6rem}
+.ins-features li{font-size:0.82rem;font-weight:300;color:var(--gray-600);padding:0.38rem 0 0.38rem 1.3rem;position:relative}
+.ins-features li::before{content:'✓';position:absolute;left:0;color:var(--navy);font-weight:700;font-size:0.72rem}
+.ins-btn{width:100%;padding:0.72rem;border-radius:8px;font-size:0.76rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:none;background:var(--navy);color:var(--white);transition:background .2s}
+.ins-btn:hover{background:var(--navy-mid)}
+.ins-btn.outline{background:transparent;border:1px solid var(--gray-200);color:var(--navy)}
+.ins-btn.outline:hover{background:var(--gray-100)}
+.ins-transfer{margin-top:1.8rem;padding:1.3rem 1.6rem;background:var(--gray-100);border-radius:8px;font-size:0.83rem;color:var(--gray-600);text-align:center}
+.ins-form-cta{margin-top:2rem;text-align:center;padding:2.2rem;background:linear-gradient(135deg,var(--navy-deep),var(--navy));border-radius:12px;color:var(--white)}
+.ins-form-cta h3{font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:0.5rem}
+.ins-form-cta p{font-size:0.83rem;opacity:.7;margin-bottom:1.3rem}
+.btn-white{display:inline-block;background:var(--white);color:var(--navy);padding:0.68rem 2rem;border-radius:8px;font-size:0.76rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .2s}
+.btn-white:hover{transform:translateY(-1px)}
+
+/* ══ COMUNICACIONES ══ */
+#comunicaciones{background:var(--off-white)}
+.com-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:2.5rem}
+.com-card{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:1.9rem}
+.com-icon{width:42px;height:42px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem}
+.com-icon svg{width:20px;height:20px;stroke:var(--white);fill:none;stroke-width:1.5}
+.com-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--navy);margin-bottom:0.45rem}
+.com-card p{font-size:0.86rem;color:var(--gray-600);line-height:1.7;font-weight:300}
+.fk-section{margin-top:3.5rem}
+.fk-section h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--navy);margin-bottom:2rem}
+.fk-list{position:relative}
+.fk-list::before{content:'';position:absolute;left:110px;top:8px;bottom:8px;width:1px;background:var(--gray-200)}
+.fk-item{display:grid;grid-template-columns:110px 1fr;gap:0;margin-bottom:1.5rem;align-items:start}
+.fk-date{font-size:0.73rem;font-weight:500;color:var(--rose);text-align:right;padding-top:0.12rem;padding-right:1.5rem;line-height:1.4}
+.fk-body{padding-left:1.5rem;position:relative}
+.fk-body::before{content:'';position:absolute;left:-0.55rem;top:0.42rem;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid var(--white);box-shadow:0 0 0 1px var(--navy)}
+.fk-body h4{font-size:0.88rem;font-weight:600;color:var(--navy);margin-bottom:0.25rem}
+.fk-body p{font-size:0.8rem;color:var(--gray-600);line-height:1.55;font-weight:300}
+
+/* ══ COMITÉ ══ */
+#comite{background:var(--white)}
+.comite-note{padding:2.2rem;background:var(--gray-100);border-radius:10px;font-size:0.9rem;color:var(--gray-600);text-align:center;margin-top:2.5rem;font-style:italic;line-height:1.7}
+
+/* ══ SEDE ══ */
+#sede{background:var(--off-white)}
+.sede-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.sede-map-frame{border-radius:12px;overflow:hidden;background:var(--gray-100);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid var(--gray-200)}
+.map-bg-grad{position:absolute;inset:0;background:linear-gradient(135deg,#E4EAF5 0%,#C8D4E8 100%)}
+.map-grid-lines{position:absolute;inset:0;opacity:.4;background-image:linear-gradient(var(--gray-200) 1px,transparent 1px),linear-gradient(90deg,var(--gray-200) 1px,transparent 1px);background-size:32px 32px}
+.map-content-inner{position:relative;z-index:2;text-align:center}
+.map-pin-wrap{width:36px;height:36px;margin:0 auto 1rem;position:relative}
+.map-pin-outer{width:36px;height:36px;background:var(--rose);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 16px rgba(200,33,74,0.35)}
+.map-pin-dot{width:13px;height:13px;background:var(--white);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.map-lbl{font-weight:600;color:var(--navy);font-size:0.88rem;margin-bottom:0.25rem}
+.map-addr{font-size:0.75rem;color:var(--gray-600);margin-bottom:1rem}
+.map-link{display:inline-block;padding:0.5rem 1.1rem;background:var(--navy);color:var(--white);border-radius:6px;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none}
+.sdrow{display:flex;flex-direction:column;gap:0.22rem;margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--gray-200)}
+.sdrow:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sdl{font-size:0.62rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose)}
+.sdv{font-size:0.9rem;color:var(--navy-deep);line-height:1.55}
+
+/* ══ CONTACTO ══ */
+#contacto{background:var(--navy-deep);color:var(--white)}
+#contacto .section-tag{color:#E8A0B0}
+#contacto .section-title{color:var(--white)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.5rem}
+.ci-block{display:flex;flex-direction:column;gap:1.4rem}
+.ci-row{}
+.ci-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:0.2rem}
+.ci-val{font-size:0.9rem;color:rgba(255,255,255,0.8);line-height:1.5}
+.ci-val a{color:#E8A0B0;text-decoration:none}
+.cf{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:2rem}
+.flabel{display:block;font-size:0.66rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:0.45rem}
+.finput,.fselect,.ftextarea{width:100%;padding:0.65rem 0.9rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);color:var(--white);font-family:'Inter',sans-serif;font-size:0.86rem;outline:none;transition:border-color .2s;margin-bottom:1rem}
+.finput::placeholder,.ftextarea::placeholder{color:rgba(255,255,255,0.28)}
+.finput:focus,.fselect:focus,.ftextarea:focus{border-color:rgba(255,255,255,0.38)}
+.fselect option{background:var(--navy-deep);color:var(--white)}
+.ftextarea{min-height:110px;resize:vertical}
+.btn-send{width:100%;padding:0.82rem;border-radius:8px;border:none;cursor:pointer;background:var(--rose);color:var(--white);font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;transition:background .2s}
+.btn-send:hover{background:#A8364D}
+
+/* ══ FOOTER ══ */
+footer{background:#070F20;color:rgba(255,255,255,0.35);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.05);font-size:0.7rem;letter-spacing:0.04em}
+.footer-brand-wrap{display:flex;align-items:center;gap:0.8rem}
+.footer-links{display:flex;gap:1.3rem;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.3);text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,0.65)}
+
+/* ══ REVEAL ══ */
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rl{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.rr{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.r.up,.rl.up,.rr.up{opacity:1;transform:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+@media(max-width:820px){
+  .hero-inner,.pres-grid,.ins-grid,.com-grid,.sede-grid,.contacto-grid{grid-template-columns:1fr;gap:2rem}
+  .ins-grid{grid-template-columns:1fr}
+  nav{padding:0 1.2rem}
+  .nav-links{display:none}
+  section{padding:4rem 0}
+  .hb-item{padding:0 1.2rem}
+}
+</style>
+
+<!-- ════════════════════════════════
+     NAV
+     ════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-brand">
+    <div class="nav-logo-wrap">
+      <!-- LOGO SVG reducido para nav -->
+      <svg width="90" height="36" viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- C -->
+        <path d="M 62 18 A 44 44 0 1 0 62 92" fill="none" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <!-- I -->
+        <line x1="86" y1="18" x2="86" y2="92" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <!-- L -->
+        <line x1="108" y1="18" x2="108" y2="92" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <line x1="108" y1="92" x2="138" y2="92" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <!-- USB plug pequeño en lugar de la i puntada -->
+        <rect x="148" y="38" width="28" height="20" rx="3" fill="#C0C4CC" stroke="#A0A4AC" stroke-width="1"/>
+        <rect x="152" y="42" width="8" height="7" rx="1" fill="#C8960A"/>
+        <rect x="164" y="42" width="8" height="7" rx="1" fill="#C8960A"/>
+        <rect x="148" y="58" width="28" height="34" rx="2" fill="#D8DCE4" stroke="#B8BCC4" stroke-width="1"/>
+        <!-- D -->
+        <line x1="200" y1="18" x2="200" y2="92" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 200 18 Q 250 18 250 55 Q 250 92 200 92" fill="none" stroke="#1A2B5E" stroke-width="9" stroke-linecap="round"/>
+        <!-- i pequeña con barra rosa -->
+        <line x1="276" y1="42" x2="276" y2="92" stroke="#1A2B5E" stroke-width="8" stroke-linecap="round"/>
+        <rect x="272" y="18" width="8" height="32" rx="4" fill="#C8214A"/>
+      </svg>
+    </div>
+    <div class="nav-title-wrap">
+      <div class="nav-title">CILiDi 2027</div>
+      <div class="nav-sub">4.ª Edición · Granada</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="goTo('presentacion')">Presentación</a>
+    <a onclick="goTo('programa')">Programa</a>
+    <a onclick="goTo('ponentes')">Ponentes</a>
+    <a onclick="goTo('inscripcion')">Inscripción</a>
+    <a onclick="goTo('comunicaciones')">Comunicaciones</a>
+    <a onclick="goTo('comite')">Comité</a>
+    <a onclick="goTo('sede')">Sede</a>
+    <a onclick="goTo('contacto')">Contacto</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+     ════════════════════════════════ -->
+<section id="presentacion">
+  <div class="hero-texture"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-top">
+    <div class="hero-inner">
+      <div>
+        <!-- Logo grande hero -->
+        <div class="hero-logo-hero">
+          <svg width="320" height="100" viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg">
+            <!-- C -->
+            <path d="M 90 22 A 68 68 0 1 0 90 148" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <!-- I -->
+            <line x1="130" y1="22" x2="130" y2="148" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <!-- L -->
+            <line x1="162" y1="22" x2="162" y2="148" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <line x1="162" y1="148" x2="210" y2="148" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <!-- USB connector (lugar de la primera i) -->
+            <g transform="translate(220, 38)">
+              <!-- cuerpo plug -->
+              <rect x="0" y="18" width="52" height="30" rx="5" fill="#C8CCDA" stroke="#9AA0B2" stroke-width="1.5"/>
+              <!-- pins dorados -->
+              <rect x="6" y="25" width="16" height="12" rx="2" fill="#C8960A"/>
+              <rect x="30" y="25" width="16" height="12" rx="2" fill="#C8960A"/>
+              <!-- cable body -->
+              <rect x="8" y="48" width="36" height="56" rx="4" fill="#D8DCE8" stroke="#B0B6C8" stroke-width="1.5"/>
+              <!-- USB symbol -->
+              <text x="26" y="78" text-anchor="middle" font-size="16" fill="#8890A8" font-family="sans-serif">⌁</text>
+            </g>
+            <!-- D -->
+            <line x1="298" y1="22" x2="298" y2="148" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <path d="M 298 22 Q 390 22 390 85 Q 390 148 298 148" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+            <!-- i final con barra rosa -->
+            <rect x="418" y="22" width="13" height="52" rx="6.5" fill="#C8214A"/>
+            <line x1="424" y1="88" x2="424" y2="148" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="hero-edition">4.ª Edición · Granada 2027</p>
+        <h1 class="hero-title">Congreso Internacional<br>de <em>Lingüística Digital</em></h1>
+        <p class="hero-acronym">CILiDi · HUM-1131</p>
+        <p class="hero-lema">Construyendo el futuro del discurso en la era digital</p>
+        <div class="hero-pills">
+          <span class="pill pill-outline">3–5 Feb 2027</span>
+          <span class="pill pill-outline">Granada, España</span>
+          <span class="pill pill-outline">Fac. Traducción e Interpretación · UGR</span>
+          <span class="pill pill-rose">Presencial</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hc-title">Agenda del congreso</div>
+        <div class="hc-date">
+          <div class="hc-num">03</div>
+          <div class="hc-info"><h4>Miércoles de apertura</h4><p>Inauguración · Plenaria · Recepción</p></div>
+        </div>
+        <div class="hc-date">
+          <div class="hc-num">04</div>
+          <div class="hc-info"><h4>Jueves: jornada central</h4><p>Sesiones paralelas · Talleres · Pósters</p></div>
+        </div>
+        <div class="hc-date">
+          <div class="hc-num">05</div>
+          <div class="hc-info"><h4>Viernes de clausura</h4><p>Sesiones finales · Clausura oficial</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bar">
+    <div class="hb-item"><div class="hb-label">Organizan</div><div class="hb-val">UGR · UA · UPV</div></div>
+    <div class="hb-item"><div class="hb-label">Sede</div><div class="hb-val">Fac. Traducción e Interpretación</div></div>
+    <div class="hb-item"><div class="hb-label">Contacto</div><div class="hb-val">cilidi@ugr.es</div></div>
+    <div class="hb-item"><div class="hb-label">Edición</div><div class="hb-val">4.ª · Internacional</div></div>
+  </div>
+</section>
+
+<!-- ════ PRESENTACIÓN TEXTO ════ -->
+<section id="pres-text" style="background:var(--off-white);padding:6rem 0">
+  <div class="container">
+    <p class="section-tag r">— Sobre el congreso</p>
+    <h2 class="section-title r">Presentación</h2>
+    <div class="divider r"></div>
+    <div class="pres-grid">
+      <div class="pres-body rl">
+        <p>El grupo de investigación <strong>HUM-1131</strong> (Multimodalidad, IA Generativa, Filología, Literatura, Interpretación y Traducción) tiene el placer de anunciar el <strong>IV Congreso Internacional de Lingüística Digital</strong>, coorganizado por la Universidad de Granada, la Universidad de Alicante y la Universitat Politècnica de València.</p>
+        <p>El congreso se celebrará en la <strong>Facultad de Traducción e Interpretación de la Universidad de Granada</strong> en modalidad presencial.</p>
+        <p>El objetivo es reunir a investigadores y doctorandos cuya investigación esté relacionada con el análisis del lenguaje, la traducción, la interpretación y la enseñanza de lenguas desde una perspectiva sobre la influencia digital y su aplicación mediante nuevos recursos tecnológicos.</p>
+        <p>El programa incluirá ponencias plenarias y sesiones paralelas. Invitamos a presentar investigaciones originales e inéditas: ponencias, demostraciones de software, proyectos de I+D, posters o propuestas de mesas redondas y talleres.</p>
+        <div class="org-logos">
+          <span class="org-badge">Universidad de Granada</span>
+          <span class="org-badge">Universidad de Alicante</span>
+          <span class="org-badge">Univ. Politècnica de València</span>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="topic-group"><h4>Enseñanza y aprendizaje de lenguas</h4>
+          <ul class="topic-list">
+            <li>Inteligencia Artificial aplicada a la enseñanza</li>
+            <li>Simuladores, Realidad Virtual y Realidad Aumentada</li>
+            <li>Juegos Serios, Gamificación y Aprendizaje Basado en Juegos</li>
+            <li>Intercambios Virtuales y Telecolaboración</li>
+            <li>Redes Sociales y Aplicaciones Digitales en Educación</li>
+          </ul>
+        </div>
+        <div class="topic-group"><h4>Traducción e interpretación</h4>
+          <ul class="topic-list">
+            <li>Traducción e Interpretación en la Era IA</li>
+            <li>Localización de Software, Videojuegos y Páginas Web</li>
+            <li>Traducción Automática y Posedición</li>
+            <li>Traducción Audiovisual, Accesible e Inclusión</li>
+          </ul>
+        </div>
+        <div class="topic-group"><h4>Análisis del discurso</h4>
+          <ul class="topic-list">
+            <li>Comunicación, Lenguaje y Sociedad en la Era Digital</li>
+            <li>Herramientas y Análisis de Multimodalidad en Contextos Digitales</li>
+            <li>Redes Sociales y Difusión de Información en Medios Digitales</li>
+            <li>IA y Análisis del Discurso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROGRAMA ════ -->
+<section id="programa" style="background:var(--white)">
+  <div class="container">
+    <p class="section-tag r">— Agenda</p>
+    <h2 class="section-title r">Programa</h2>
+    <div class="divider r"></div>
+    <div class="timeline">
+      <div class="tl-day r">
+        <div class="tl-day-header"><div class="tl-day-num">3</div><div class="tl-day-info"><h3>Miércoles · Apertura</h3><p>3 de febrero de 2027</p></div></div>
+        <div class="tl-items">
+          <div class="tl-item"><div class="tl-time">09:00–10:00</div><div><div class="tl-ttl">Registro y acreditación</div><div class="tl-spk">Hall principal · Facultad de Traducción e Interpretación</div></div></div>
+          <div class="tl-item keynote"><div class="tl-time">10:00–11:30</div><div><div class="tl-badge badge-k">Plenaria</div><div class="tl-ttl">Conferencia inaugural</div><div class="tl-spk">Ponente plenario invitado — Por confirmar</div></div></div>
+          <div class="tl-item break"><div class="tl-time">11:30–12:00</div><div><div class="tl-ttl">Pausa café</div></div></div>
+          <div class="tl-item"><div class="tl-time">12:00–14:00</div><div><div class="tl-badge badge-p">Sesiones paralelas</div><div class="tl-ttl">Comunicaciones orales — Bloque I</div><div class="tl-spk">Enseñanza de lenguas · Traducción e Interpretación</div></div></div>
+          <div class="tl-item break"><div class="tl-time">14:00–16:00</div><div><div class="tl-ttl">Almuerzo libre</div></div></div>
+          <div class="tl-item"><div class="tl-time">16:00–18:00</div><div><div class="tl-badge badge-p">Sesiones paralelas</div><div class="tl-ttl">Comunicaciones orales — Bloque II</div><div class="tl-spk">Análisis del discurso · IA y lenguaje</div></div></div>
+          <div class="tl-item keynote"><div class="tl-time">19:30</div><div><div class="tl-ttl">Recepción oficial</div><div class="tl-spk">Acto de bienvenida institucional</div></div></div>
+        </div>
+      </div>
+      <div class="tl-day r">
+        <div class="tl-day-header"><div class="tl-day-num">4</div><div class="tl-day-info"><h3>Jueves · Jornada central</h3><p>4 de febrero de 2027</p></div></div>
+        <div class="tl-items">
+          <div class="tl-item keynote"><div class="tl-time">09:30–11:00</div><div><div class="tl-badge badge-k">Plenaria</div><div class="tl-ttl">Segunda conferencia plenaria</div><div class="tl-spk">Ponente plenario invitado — Por confirmar</div></div></div>
+          <div class="tl-item break"><div class="tl-time">11:00–11:30</div><div><div class="tl-ttl">Pausa café</div></div></div>
+          <div class="tl-item"><div class="tl-time">11:30–13:30</div><div><div class="tl-badge badge-p">Sesiones paralelas</div><div class="tl-ttl">Comunicaciones orales — Bloque III</div></div></div>
+          <div class="tl-item break"><div class="tl-time">13:30–15:30</div><div><div class="tl-ttl">Almuerzo libre</div></div></div>
+          <div class="tl-item"><div class="tl-time">15:30–17:30</div><div><div class="tl-badge badge-po">Pósters</div><div class="tl-ttl">Sesión de pósters y demostraciones</div><div class="tl-spk">Proyectos de I+D · Software · Talleres</div></div></div>
+          <div class="tl-item"><div class="tl-time">17:30–19:00</div><div><div class="tl-ttl">Mesas redondas temáticas</div><div class="tl-spk">Debate abierto por áreas</div></div></div>
+        </div>
+      </div>
+      <div class="tl-day r">
+        <div class="tl-day-header"><div class="tl-day-num">5</div><div class="tl-day-info"><h3>Viernes · Clausura</h3><p>5 de febrero de 2027</p></div></div>
+        <div class="tl-items">
+          <div class="tl-item keynote"><div class="tl-time">09:30–11:00</div><div><div class="tl-badge badge-k">Plenaria</div><div class="tl-ttl">Conferencia de clausura</div><div class="tl-spk">Ponente plenario invitado — Por confirmar</div></div></div>
+          <div class="tl-item break"><div class="tl-time">11:00–11:30</div><div><div class="tl-ttl">Pausa café</div></div></div>
+          <div class="tl-item"><div class="tl-time">11:30–13:30</div><div><div class="tl-badge badge-p">Sesiones paralelas</div><div class="tl-ttl">Comunicaciones orales — Bloque final</div></div></div>
+          <div class="tl-item keynote"><div class="tl-time">13:30–14:30</div><div><div class="tl-ttl">Acto de clausura y entrega de certificados</div><div class="tl-spk">Cierre oficial del IV CILiDi</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="prog-note r">El programa definitivo se publicará en cuanto finalice el proceso de revisión de abstracts.</div>
+  </div>
+</section>
+
+<!-- ════ PONENTES ════ -->
+<section id="ponentes" style="background:var(--off-white)">
+  <div class="container">
+    <p class="section-tag r">— Invitados</p>
+    <h2 class="section-title r">Ponentes plenarios</h2>
+    <div class="divider r"></div>
+    <div class="ponentes-grid">
+      <div class="ponente-card r"><div class="ponente-avatar">P1</div><div class="ponente-name">Por confirmar</div><div class="ponente-inst">Universidad · Por anunciar</div><span class="ponente-role">Plenaria 1</span></div>
+      <div class="ponente-card r" style="transition-delay:.1s"><div class="ponente-avatar">P2</div><div class="ponente-name">Por confirmar</div><div class="ponente-inst">Universidad · Por anunciar</div><span class="ponente-role">Plenaria 2</span></div>
+      <div class="ponente-card r" style="transition-delay:.2s"><div class="ponente-avatar">P3</div><div class="ponente-name">Por confirmar</div><div class="ponente-inst">Universidad · Por anunciar</div><span class="ponente-role">Plenaria 3</span></div>
+    </div>
+    <div class="ponentes-note r">Los ponentes plenarios invitados se anunciarán próximamente.</div>
+  </div>
+</section>
+
+<!-- ════ INSCRIPCIÓN ════ -->
+<section id="inscripcion" style="background:var(--white)">
+  <div class="container">
+    <p class="section-tag r">— Registro</p>
+    <h2 class="section-title r">Inscripción</h2>
+    <div class="divider r"></div>
+    <p class="r" style="color:var(--gray-400);font-size:0.85rem;margin-bottom:2.2rem;font-style:italic">Tarifas orientativas. Se actualizarán en cuanto se abra el registro oficial.</p>
+    <div class="ins-grid">
+      <div class="ins-card r"><div class="ins-type">Con descuento</div><div class="ins-price">~180 <span>€</span></div><div class="ins-deadline">Hasta el 10 de diciembre de 2026</div><ul class="ins-features"><li>Acceso a todas las sesiones</li><li>Materiales del congreso</li><li>Pausas café incluidas</li><li>Certificado de asistencia</li></ul><button class="ins-btn outline">Próximamente</button></div>
+      <div class="ins-card featured r" style="transition-delay:.1s"><div class="ins-tag-feat">Recomendada</div><div class="ins-type">Estándar</div><div class="ins-price">~250 <span>€</span></div><div class="ins-deadline">Hasta el 15 de enero de 2027</div><ul class="ins-features"><li>Acceso a todas las sesiones</li><li>Materiales del congreso</li><li>Pausas café incluidas</li><li>Certificado de asistencia</li></ul><button class="ins-btn">Próximamente</button></div>
+      <div class="ins-card r" style="transition-delay:.2s"><div class="ins-type">Solo asistencia</div><div class="ins-price">~50 <span>€</span></div><div class="ins-deadline">Sin presentación de comunicación</div><ul class="ins-features"><li>Acceso a todas las sesiones</li><li>Pausas café incluidas</li><li>Certificado de asistencia</li></ul><button class="ins-btn outline">Próximamente</button></div>
+    </div>
+    <div class="ins-transfer r">Pago mediante transferencia bancaria · Cuenta bancaria disponible próximamente</div>
+    <div class="ins-form-cta r"><h3>¿Listo para participar?</h3><p>Envíe su propuesta a través del formulario oficial</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSe3j1I_d7BXFS97vvZgtALxXsMEm97LAA-by3BZR0l--no7sA/viewform" class="btn-white" target="_blank">Envío de propuestas →</a></div>
+  </div>
+</section>
+
+<!-- ════ COMUNICACIONES ════ -->
+<section id="comunicaciones" style="background:var(--off-white)">
+  <div class="container">
+    <p class="section-tag r">— Participación</p>
+    <h2 class="section-title r">Comunicaciones</h2>
+    <div class="divider r"></div>
+    <div class="com-grid">
+      <div class="com-card rl"><div class="com-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Comunicación oral</h3><p>Presentación de investigación original e inédita. <strong>20 min de exposición + 10 min de preguntas.</strong> Se valorará originalidad, rigor metodológico y adecuación temática.</p></div>
+      <div class="com-card rr"><div class="com-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg></div><h3>Póster</h3><p>Presentación visual de resultados preliminares o estudios en desarrollo durante la sesión de pósters. Ideal para proyectos en curso, prototipos y demostraciones de software.</p></div>
+    </div>
+    <div class="fk-section">
+      <h3 class="r">Fechas clave</h3>
+      <div class="fk-list">
+        <div class="fk-item r"><div class="fk-date">1 jun 2026</div><div class="fk-body"><h4>Apertura del sistema de envíos</h4><p>Habilitación del formulario Google Forms para el envío de abstracts.</p></div></div>
+        <div class="fk-item r" style="transition-delay:.07s"><div class="fk-date">10 oct 2026</div><div class="fk-body"><h4>Plazo de envío de resúmenes</h4><p>Fecha límite para el envío de abstracts (máx. 300 palabras).</p></div></div>
+        <div class="fk-item r" style="transition-delay:.14s"><div class="fk-date">10 nov 2026</div><div class="fk-body"><h4>Notificación de aceptación</h4><p>Comunicación a los/las autores/as del resultado de la revisión por pares.</p></div></div>
+        <div class="fk-item r" style="transition-delay:.21s"><div class="fk-date">10 dic 2026</div><div class="fk-body"><h4>Inscripción con descuento</h4><p>Fecha límite para que los ponentes aceptados formalicen su inscripción con tarifa reducida.</p></div></div>
+        <div class="fk-item r" style="transition-delay:.28s"><div class="fk-date">15 ene 2027</div><div class="fk-body"><h4>Inscripción normal</h4><p>Fecha límite para la inscripción estándar.</p></div></div>
+        <div class="fk-item r" style="transition-delay:.35s"><div class="fk-date">3–5 feb 2027</div><div class="fk-body"><h4>Celebración del congreso</h4><p>Facultad de Traducción e Interpretación, Universidad de Granada, España.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ COMITÉ ════ -->
+<section id="comite" style="background:var(--white)">
+  <div class="container">
+    <p class="section-tag r">— Organización</p>
+    <h2 class="section-title r">Comité</h2>
+    <div class="divider r"></div>
+    <div class="comite-note r">La composición del comité científico y organizador se publicará próximamente.<br><br>Grupo de investigación <strong>HUM-1131</strong> · Universidad de Granada · Universidad de Alicante · Universitat Politècnica de València</div>
+  </div>
+</section>
+
+<!-- ════ SEDE ════ -->
+<section id="sede" style="background:var(--off-white)">
+  <div class="container">
+    <p class="section-tag r">— Lugar</p>
+    <h2 class="section-title r">Sede y alojamiento</h2>
+    <div class="divider r"></div>
+    <div class="sede-grid">
+      <div class="rl">
+        <div class="sede-map-frame">
+          <div class="map-bg-grad"></div>
+          <div class="map-grid-lines"></div>
+          <div class="map-content-inner">
+            <div class="map-pin-wrap"><div class="map-pin-outer"><div class="map-pin-dot"></div></div></div>
+            <div class="map-lbl">Fac. Traducción e Interpretación</div>
+            <div class="map-addr">C/ Puentezuelas, 55 · 18002 Granada</div>
+            <a href="https://www.google.com/maps/place/Facultad+de+Traducci%C3%B3n+e+Interpretaci%C3%B3n,+Centro,+18002+Granada/@37.1754502,-3.6086065,941m" target="_blank" class="map-link">Ver en Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="sdrow"><div class="sdl">Institución</div><div class="sdv">Universidad de Granada (UGR)</div></div>
+        <div class="sdrow"><div class="sdl">Facultad</div><div class="sdv">Facultad de Traducción e Interpretación</div></div>
+        <div class="sdrow"><div class="sdl">Dirección</div><div class="sdv">C/ Puentezuelas, 55, 18002 Granada</div></div>
+        <div class="sdrow"><div class="sdl">Fechas</div><div class="sdv">3, 4 y 5 de febrero de 2027</div></div>
+        <div class="sdrow"><div class="sdl">Cómo llegar</div><div class="sdv">Metro: parada Recogidas<br>Autobús urbano: líneas U3, U2</div></div>
+        <div class="sdrow"><div class="sdl">Aeropuerto</div><div class="sdv">Aeropuerto Federico García Lorca Granada-Jaén. Línea directa al centro: Gran Vía, Triunfo, Palacio de Congresos y Estación de Autobuses.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACTO ════ -->
+<section id="contacto" style="background:var(--navy-deep)">
+  <div class="container">
+    <p class="section-tag r">— Contacto</p>
+    <h2 class="section-title r">Contáctenos</h2>
+    <div class="divider r" style="background:rgba(255,255,255,0.25)"></div>
+    <div class="contacto-grid">
+      <div class="ci-block rl">
+        <div class="ci-row"><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:cilidi@ugr.es">cilidi@ugr.es</a></div></div>
+        <div class="ci-row"><div class="ci-label">Web</div><div class="ci-val">Esta página web — CILiDi 2027</div></div>
+        <div class="ci-row"><div class="ci-label">Organizan</div><div class="ci-val">Universidad de Alicante<br>Universidad de Granada<br>Universitat Politècnica de València</div></div>
+        <div class="ci-row"><div class="ci-label">Sede</div><div class="ci-val">Facultad de Traducción e Interpretación<br>Universidad de Granada</div></div>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);line-height:1.7;font-weight:300;margin-top:0.5rem">Para consultas sobre envío de comunicaciones, inscripción o cualquier aspecto del congreso, utilice el formulario o escríbanos directamente a la dirección de correo electrónico.</p>
+      </div>
+      <div class="cf rr">
+        <div class="form-group"><label class="flabel">Nombre completo</label><input type="text" class="finput" placeholder="Su nombre y apellidos"></div>
+        <div class="form-group"><label class="flabel">Correo electrónico</label><input type="email" class="finput" placeholder="correo@universidad.es"></div>
+        <div class="form-group"><label class="flabel">Asunto</label>
+          <select class="fselect">
+            <option>Seleccione un asunto...</option>
+            <option>Inscripción</option>
+            <option>Envío de comunicaciones</option>
+            <option>Ponentes y programa</option>
+            <option>Sede y alojamiento</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="flabel">Mensaje</label><textarea class="ftextarea" placeholder="Escriba su mensaje aquí..."></textarea></div>
+        <button class="btn-send" id="sendBtn">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-brand-wrap">
+    <svg width="64" height="22" viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 90 22 A 68 68 0 1 0 90 148" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <line x1="130" y1="22" x2="130" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <line x1="162" y1="22" x2="162" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <line x1="162" y1="148" x2="210" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <g transform="translate(220,38)"><rect x="0" y="18" width="52" height="30" rx="5" fill="rgba(200,204,218,0.5)"/><rect x="6" y="25" width="16" height="12" rx="2" fill="rgba(200,150,10,0.6)"/><rect x="30" y="25" width="16" height="12" rx="2" fill="rgba(200,150,10,0.6)"/><rect x="8" y="48" width="36" height="56" rx="4" fill="rgba(216,220,232,0.4)"/></g>
+      <line x1="298" y1="22" x2="298" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 298 22 Q 390 22 390 85 Q 390 148 298 148" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+      <rect x="418" y="22" width="13" height="52" rx="6.5" fill="rgba(200,33,74,0.7)"/>
+      <line x1="424" y1="88" x2="424" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="13" stroke-linecap="round"/>
+    </svg>
+    <span style="color:rgba(255,255,255,0.5);font-size:0.78rem">CILiDi 2027</span>
+  </div>
+  <div class="footer-links">
+    <a onclick="goTo('presentacion')">Inicio</a>
+    <a onclick="goTo('pres-text')">Presentación</a>
+    <a onclick="goTo('programa')">Programa</a>
+    <a onclick="goTo('ponentes')">Ponentes</a>
+    <a onclick="goTo('inscripcion')">Inscripción</a>
+    <a onclick="goTo('comunicaciones')">Comunicaciones</a>
+    <a onclick="goTo('comite')">Comité</a>
+    <a onclick="goTo('sede')">Sede</a>
+    <a onclick="goTo('contacto')">Contacto</a>
+  </div>
+  <div>© 2027 CILiDi · UGR · UA · UPV · Granada, 3–5 feb 2027</div>
+</footer>
+
+<script>
+function goTo(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('shadow',window.scrollY>10);
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('up')});
+},{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const b=document.getElementById('sendBtn');
+  b.textContent='✓ Mensaje enviado';
+  b.style.background='#1A6B4A';
+  setTimeout(()=>{b.textContent='Enviar mensaje';b.style.background=''},3000);
+});
+</script>
